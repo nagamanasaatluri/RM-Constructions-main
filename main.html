@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RM Constructions | Building Tomorrow's Landmarks Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #C1121F;
+    --crimson-dark: #9B0D18;
+    --crimson-glow: rgba(193,18,31,0.15);
+    --black: #0A0A0A;
+    --black-soft: #111111;
+    --black-mid: #1A1A1A;
+    --grey-dark: #222222;
+    --grey-mid: #444444;
+    --grey-light: #888888;
+    --white: #FAFAFA;
+    --white-dim: rgba(250,250,250,0.08);
+    --white-10: rgba(250,250,250,0.10);
+    --white-60: rgba(250,250,250,0.60);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 70px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(193,18,31,0.25);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--crimson); }
+
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white-60);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--crimson); }
+
+  .nav-cta {
+    background: var(--crimson);
+    color: var(--white) !important;
+    padding: 0.5rem 1.4rem;
+    border: none;
+    font-family: 'Barlow Condensed', sans-serif !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--crimson-dark) !important; color: var(--white) !important; }
+
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:5px; }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--white); transition:0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height:100vh; min-height:600px;
+    display:flex; align-items:center; justify-content:flex-start;
+    padding: 0 5vw;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position:absolute; inset:0; z-index:0;
+    background: 
+      linear-gradient(110deg, rgba(10,10,10,0.92) 40%, rgba(10,10,10,0.45) 100%),
+      url('https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=1600&q=80') center/cover no-repeat;
+  }
+
+  .hero-bg::after {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(193,18,31,0.03) 60px, rgba(193,18,31,0.03) 61px);
+  }
+
+  .hero-content { position:relative; z-index:2; max-width:780px; }
+
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size:0.75rem; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+    color: var(--crimson);
+    margin-bottom:1.5rem;
+  }
+  .hero-tag::before {
+    content:''; display:block; width:28px; height:2px; background:var(--crimson);
+  }
+
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 1.8rem;
+  }
+  .hero-h1 .accent { color: var(--crimson); }
+
+  .hero-sub {
+    font-size: 1.05rem; font-weight:300; line-height:1.7;
+    color: var(--white-60);
+    max-width:520px;
+    margin-bottom: 2.8rem;
+  }
+
+  .hero-actions { display:flex; gap:1.2rem; flex-wrap:wrap; align-items:center; }
+
+  .btn-primary {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    background: var(--crimson);
+    color: var(--white);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.9rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    padding:1rem 2.2rem;
+    text-decoration:none;
+    border:2px solid var(--crimson);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--crimson-dark); transform:translateY(-2px); }
+  .btn-primary svg { width:16px; height:16px; }
+
+  .btn-ghost {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    background: transparent;
+    color: var(--white);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.9rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    padding:1rem 2rem;
+    text-decoration:none;
+    border:1px solid rgba(250,250,250,0.25);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color:var(--crimson); color:var(--crimson); }
+
+  .hero-stats {
+    position:absolute; bottom:4rem; right:5vw; z-index:2;
+    display:flex; gap:3rem;
+  }
+  .stat { text-align:right; }
+  .stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:2.8rem;
+    line-height:1; color:var(--white);
+  }
+  .stat-num span { color:var(--crimson); }
+  .stat-label {
+    font-size:0.7rem; font-weight:600; letter-spacing:2px;
+    text-transform:uppercase; color:var(--grey-light);
+    margin-top:0.3rem;
+  }
+
+  .hero-scroll {
+    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:0.5rem; z-index:2;
+    font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--grey-light);
+  }
+  .hero-scroll-line {
+    width:1px; height:50px;
+    background:linear-gradient(to bottom, var(--grey-light), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100%{ opacity:0.3; transform:scaleY(0.6); }
+    50%{ opacity:1; transform:scaleY(1); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding:7rem 5vw; }
+  .section-tag {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.72rem; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+    color:var(--crimson); margin-bottom:1rem;
+  }
+  .section-tag::before { content:''; display:block; width:20px; height:2px; background:var(--crimson); }
+
+  .section-h2 {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.5rem,5vw,4.5rem);
+    line-height:1; letter-spacing:1px; color:var(--white);
+    margin-bottom:1rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--black-soft); }
+
+  .services-header {
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:4rem; flex-wrap:wrap; gap:1rem;
+  }
+  .services-header p {
+    max-width:360px; font-weight:300; line-height:1.7; color:var(--grey-light);
+    font-size:0.95rem;
+  }
+
+  .services-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--grey-dark);
+    border:1px solid var(--grey-dark);
+  }
+
+  .service-card {
+    background:var(--black-mid);
+    padding:3rem 2.5rem;
+    position:relative; overflow:hidden;
+    transition:background 0.3s;
+    cursor:default;
+  }
+  .service-card::before {
+    content:''; position:absolute; bottom:0; left:0;
+    width:100%; height:3px;
+    background:var(--crimson);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform 0.35s ease;
+  }
+  .service-card:hover { background:var(--grey-dark); }
+  .service-card:hover::before { transform:scaleX(1); }
+
+  .service-icon {
+    width:52px; height:52px; margin-bottom:2rem;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(193,18,31,0.3);
+  }
+  .service-icon svg { width:26px; height:26px; stroke:var(--crimson); fill:none; stroke-width:1.5; }
+
+  .service-num {
+    font-family:'Bebas Neue',sans-serif; font-size:3.5rem;
+    color:rgba(250,250,250,0.04);
+    position:absolute; top:1.5rem; right:2rem; line-height:1;
+  }
+
+  .service-card h3 {
+    font-family:'Bebas Neue',sans-serif; font-size:1.7rem;
+    letter-spacing:1px; color:var(--white); margin-bottom:1rem;
+  }
+  .service-card p { font-size:0.9rem; line-height:1.75; color:var(--grey-light); font-weight:300; }
+
+  .service-list {
+    list-style:none; margin-top:1.5rem;
+    display:flex; flex-direction:column; gap:0.5rem;
+  }
+  .service-list li {
+    font-size:0.82rem; color:var(--grey-light);
+    display:flex; align-items:center; gap:0.5rem; font-weight:400;
+  }
+  .service-list li::before {
+    content:''; display:block; width:5px; height:1px; background:var(--crimson); flex-shrink:0;
+  }
+
+  /* ── COMPLIANCE BAR ── */
+  #compliance {
+    padding: 2.5rem 5vw;
+    background: var(--grey-dark);
+    border-top:1px solid #333;
+    border-bottom:1px solid #333;
+  }
+
+  .compliance-inner {
+    display:flex; align-items:center; justify-content:center;
+    gap:4rem; flex-wrap:wrap;
+  }
+
+  .compliance-item {
+    display:flex; align-items:center; gap:0.9rem;
+  }
+  .compliance-badge {
+    width:44px; height:44px; border-radius:50%;
+    background:var(--crimson);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .compliance-badge svg { width:20px; height:20px; stroke:var(--white); fill:none; stroke-width:2; }
+  .compliance-label { line-height:1.3; }
+  .compliance-label strong {
+    display:block; font-family:'Barlow Condensed',sans-serif;
+    font-size:0.95rem; font-weight:600; letter-spacing:1px; color:var(--white);
+  }
+  .compliance-label span { font-size:0.75rem; color:var(--grey-light); letter-spacing:1px; }
+
+  .compliance-divider { width:1px; height:40px; background:#444; }
+
+  /* ── BROCHURE HUB ── */
+  #resources {
+    background:var(--black);
+    padding:7rem 5vw;
+  }
+
+  .resources-inner {
+    display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
+  }
+
+  .resources-left .section-h2 { margin-bottom:1.5rem; }
+  .resources-left p {
+    font-size:0.95rem; line-height:1.75; color:var(--grey-light);
+    font-weight:300; margin-bottom:2.5rem;
+  }
+
+  .download-box {
+    background:var(--black-mid);
+    border:1px solid #333;
+    padding:2rem;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1.5rem;
+    margin-bottom:1rem;
+    transition:border-color 0.2s;
+  }
+  .download-box:hover { border-color:var(--crimson); }
+
+  .dl-info { flex:1; }
+  .dl-info strong {
+    display:block; font-family:'Barlow Condensed',sans-serif;
+    font-size:1rem; font-weight:600; letter-spacing:1px;
+    color:var(--white); margin-bottom:0.3rem;
+  }
+  .dl-info span { font-size:0.78rem; color:var(--grey-light); }
+
+  .btn-download {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:var(--crimson);
+    color:var(--white);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    padding:0.7rem 1.5rem;
+    text-decoration:none; white-space:nowrap;
+    border:2px solid var(--crimson);
+    transition:0.2s;
+    flex-shrink:0;
+  }
+  .btn-download:hover { background:transparent; color:var(--crimson); }
+
+  .resources-right {
+    display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;
+  }
+
+  .resource-stat {
+    background:var(--black-mid);
+    border:1px solid #222;
+    padding:2rem 1.5rem;
+    border-left:3px solid var(--crimson);
+  }
+  .resource-stat-num {
+    font-family:'Bebas Neue',sans-serif; font-size:2.8rem;
+    color:var(--white); line-height:1;
+  }
+  .resource-stat-num span { color:var(--crimson); }
+  .resource-stat-label {
+    font-size:0.78rem; font-weight:500; letter-spacing:1px;
+    text-transform:uppercase; color:var(--grey-light); margin-top:0.5rem;
+  }
+
+  /* ── PROJECT SHOWCASE ── */
+  #projects { background:var(--black-soft); }
+
+  .projects-header {
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom:3rem; flex-wrap:wrap; gap:1.5rem;
+  }
+
+  .filter-tabs {
+    display:flex; gap:0.5rem; flex-wrap:wrap;
+  }
+  .filter-tab {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    padding:0.5rem 1.2rem;
+    background:transparent; color:var(--grey-light);
+    border:1px solid #333; cursor:pointer;
+    transition:0.2s;
+  }
+  .filter-tab:hover, .filter-tab.active {
+    background:var(--crimson); color:var(--white); border-color:var(--crimson);
+  }
+
+  .projects-grid {
+    display:grid; grid-template-columns:repeat(12,1fr); gap:1rem;
+  }
+
+  .project-card {
+    position:relative; overflow:hidden; cursor:pointer;
+    aspect-ratio:4/3;
+  }
+  .project-card:nth-child(1) { grid-column:span 7; }
+  .project-card:nth-child(2) { grid-column:span 5; }
+  .project-card:nth-child(3) { grid-column:span 4; }
+  .project-card:nth-child(4) { grid-column:span 4; }
+  .project-card:nth-child(5) { grid-column:span 4; }
+
+  .project-img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform 0.6s ease;
+    display:block;
+  }
+  .project-card:hover .project-img { transform:scale(1.06); }
+
+  .project-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:1.5rem;
+    opacity:0; transition:opacity 0.3s;
+  }
+  .project-card:hover .project-overlay { opacity:1; }
+
+  .project-tag {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.7rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    color:var(--crimson); margin-bottom:0.4rem;
+  }
+  .project-title {
+    font-family:'Bebas Neue',sans-serif; font-size:1.4rem;
+    letter-spacing:1px; color:var(--white);
+  }
+  .project-loc {
+    font-size:0.78rem; color:var(--grey-light); margin-top:0.25rem;
+  }
+
+  /* Image placeholder gradients */
+  .img-ph { width:100%; height:100%; }
+  .img-ph-1 { background: linear-gradient(135deg,#1a1a1a 0%,#2d1a1a 50%,#1a1a1a 100%); }
+  .img-ph-2 { background: linear-gradient(135deg,#1a1a2d 0%,#1a1a1a 50%,#2d1a1a 100%); }
+  .img-ph-3 { background: linear-gradient(135deg,#2d1a1a 0%,#1a1a1a 50%,#1a1a2d 100%); }
+  .img-ph-4 { background: linear-gradient(135deg,#1a1a1a 0%,#2d1a2d 50%,#1a1a1a 100%); }
+  .img-ph-5 { background: linear-gradient(135deg,#2d2d1a 0%,#1a1a1a 50%,#2d1a1a 100%); }
+
+  .ph-label {
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;
+    color:rgba(255,255,255,0.08);
+  }
+
+  /* ── BLOG PREVIEW ── */
+  #blog { background:var(--black); }
+
+  .blog-header {
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom:3.5rem; flex-wrap:wrap; gap:1rem;
+  }
+
+  .btn-outline-sm {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    padding:0.6rem 1.4rem;
+    border:1px solid #333; color:var(--grey-light);
+    text-decoration:none; transition:0.2s;
+    display:inline-block;
+  }
+  .btn-outline-sm:hover { border-color:var(--crimson); color:var(--crimson); }
+
+  .blog-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
+  }
+
+  .blog-card {
+    background:var(--black-mid);
+    border:1px solid #1e1e1e;
+    overflow:hidden;
+    transition:border-color 0.25s, transform 0.25s;
+  }
+  .blog-card:hover { border-color:var(--crimson); transform:translateY(-4px); }
+
+  .blog-thumb {
+    height:200px; overflow:hidden; position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .blog-thumb-bg {
+    width:100%; height:100%;
+    transition:transform 0.5s;
+  }
+  .blog-card:hover .blog-thumb-bg { transform:scale(1.05); }
+  .blog-thumb-bg-1 { background:linear-gradient(135deg,#2d1a1a,#1a1a1a); }
+  .blog-thumb-bg-2 { background:linear-gradient(135deg,#1a1a2d,#1a1a1a); }
+  .blog-thumb-bg-3 { background:linear-gradient(135deg,#1a2d1a,#1a1a1a); }
+
+  .blog-thumb-label {
+    position:absolute;
+    font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:3px;
+    color:rgba(255,255,255,0.1);
+  }
+
+  .blog-cat-badge {
+    position:absolute; top:1rem; left:1rem;
+    background:var(--crimson);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.65rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:var(--white); padding:0.25rem 0.7rem;
+  }
+
+  .blog-body { padding:1.8rem 1.8rem 2rem; }
+  .blog-meta {
+    font-size:0.72rem; color:var(--grey-light); letter-spacing:1px;
+    margin-bottom:0.8rem;
+  }
+  .blog-card h3 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1.15rem; font-weight:600; line-height:1.35;
+    color:var(--white); margin-bottom:0.8rem;
+    letter-spacing:0.5px;
+  }
+  .blog-card p { font-size:0.85rem; line-height:1.7; color:var(--grey-light); font-weight:300; }
+
+  .blog-card-footer {
+    margin-top:1.5rem; padding-top:1.2rem;
+    border-top:1px solid #222;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .blog-read {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.75rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    color:var(--crimson); text-decoration:none;
+    display:flex; align-items:center; gap:0.4rem;
+  }
+  .blog-read:hover { color:var(--white); }
+  .blog-mins { font-size:0.75rem; color:var(--grey-mid); }
+
+  /* ── CONTACT ── */
+  #contact { background:var(--black-soft); }
+
+  .contact-inner { display:grid; grid-template-columns:1fr 1.4fr; gap:6rem; align-items:start; }
+
+  .contact-left .section-h2 { margin-bottom:1.5rem; }
+  .contact-left p {
+    font-size:0.95rem; line-height:1.75; color:var(--grey-light);
+    font-weight:300; margin-bottom:2.5rem;
+  }
+
+  .contact-info { display:flex; flex-direction:column; gap:1.5rem; }
+  .contact-info-item {
+    display:flex; align-items:flex-start; gap:1rem;
+  }
+  .ci-icon {
+    width:40px; height:40px; border:1px solid var(--crimson);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .ci-icon svg { width:16px; height:16px; stroke:var(--crimson); fill:none; stroke-width:2; }
+  .ci-text strong { display:block; font-size:0.78rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--white); margin-bottom:0.2rem; }
+  .ci-text span { font-size:0.88rem; color:var(--grey-light); line-height:1.5; }
+
+  form { display:flex; flex-direction:column; gap:1.2rem; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+
+  .form-group { display:flex; flex-direction:column; gap:0.5rem; }
+  .form-group label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    color:var(--grey-light);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background:var(--black-mid);
+    border:1px solid #2e2e2e;
+    color:var(--white);
+    font-family:'Barlow',sans-serif;
+    font-size:0.9rem;
+    padding:0.85rem 1.1rem;
+    outline:none;
+    transition:border-color 0.2s;
+    width:100%;
+    -webkit-appearance:none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color:#444; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color:var(--crimson); }
+  .form-group select { cursor:pointer; }
+  .form-group select option { background:var(--black-mid); }
+  .form-group textarea { resize:vertical; min-height:120px; }
+
+  .form-submit {
+    display:inline-flex; align-items:center; gap:0.7rem;
+    background:var(--crimson); color:var(--white);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.9rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    padding:1rem 2.2rem; border:2px solid var(--crimson); cursor:pointer;
+    transition:0.2s; align-self:flex-start;
+  }
+  .form-submit:hover { background:transparent; color:var(--crimson); }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--black); padding:4rem 5vw 2rem;
+    border-top:1px solid #1e1e1e;
+  }
+
+  .footer-top {
+    display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:4rem;
+    margin-bottom:3rem; padding-bottom:3rem;
+    border-bottom:1px solid #1e1e1e;
+  }
+
+  .footer-brand .nav-logo { font-size:1.6rem; }
+  .footer-brand p {
+    font-size:0.85rem; line-height:1.7; color:var(--grey-light);
+    font-weight:300; margin-top:1rem; max-width:260px;
+  }
+
+  .footer-col h4 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+    color:var(--white); margin-bottom:1.5rem;
+  }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
+  .footer-col ul li a {
+    font-size:0.85rem; color:var(--grey-light); text-decoration:none;
+    font-weight:300; transition:color 0.2s;
+  }
+  .footer-col ul li a:hover { color:var(--crimson); }
+
+  .subscribe-box { margin-top:0.5rem; }
+  .subscribe-input-wrap { display:flex; margin-top:1rem; }
+  .subscribe-input-wrap input {
+    flex:1;
+    background:var(--black-mid); border:1px solid #2e2e2e;
+    border-right:none; color:var(--white);
+    font-family:'Barlow',sans-serif; font-size:0.85rem;
+    padding:0.7rem 1rem; outline:none;
+  }
+  .subscribe-input-wrap input::placeholder { color:#444; }
+  .subscribe-btn {
+    background:var(--crimson); color:var(--white); border:none; cursor:pointer;
+    padding:0.7rem 1rem; transition:background 0.2s;
+  }
+  .subscribe-btn:hover { background:var(--crimson-dark); }
+  .subscribe-btn svg { width:16px; height:16px; stroke:var(--white); fill:none; stroke-width:2; display:block; }
+  .subscribe-note { font-size:0.72rem; color:var(--grey-mid); margin-top:0.6rem; }
+
+  .footer-bottom {
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:1rem;
+    font-size:0.78rem; color:var(--grey-mid);
+  }
+  .footer-bottom a { color:var(--crimson); text-decoration:none; }
+
+  /* ── MOBILE ── */
+  @media(max-width:1024px){
+    .resources-inner { grid-template-columns:1fr; gap:3rem; }
+    .contact-inner { grid-template-columns:1fr; gap:3rem; }
+    .footer-top { grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:768px){
+    .nav-links, .nav-cta { display:none; }
+    .hamburger { display:flex; }
+    .services-grid { grid-template-columns:1fr; }
+    .projects-grid { grid-template-columns:1fr 1fr; }
+    .project-card { grid-column:span 1 !important; }
+    .blog-grid { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .hero-stats { display:none; }
+    .compliance-inner { gap:2rem; }
+    .compliance-divider { display:none; }
+    .footer-top { grid-template-columns:1fr; gap:2.5rem; }
+    .resources-right { grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:480px){
+    .projects-grid { grid-template-columns:1fr; }
+    .resources-right { grid-template-columns:1fr; }
+  }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    position:fixed; inset:0; z-index:1000;
+    background:var(--black); padding:5rem 5vw;
+    display:flex; flex-direction:column; gap:2rem;
+    transform:translateX(100%); transition:transform 0.35s ease;
+  }
+  .mobile-nav.open { transform:translateX(0); }
+  .mobile-nav a {
+    font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px;
+    color:var(--white); text-decoration:none;
+    border-bottom:1px solid #1e1e1e; padding-bottom:1rem;
+    transition:color 0.2s;
+  }
+  .mobile-nav a:hover { color:var(--crimson); }
+  .mobile-close {
+    position:absolute; top:1.5rem; right:5vw;
+    background:none; border:none; cursor:pointer;
+    font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:2px;
+    color:var(--grey-light);
+  }
+
+  /* ── FADE-IN ANIMATION ── */
+  .fade-up {
+    opacity:0; transform:translateY(30px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">RM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <div class="hamburger" onclick="openNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeNav()">✕ CLOSE</button>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#projects" onclick="closeNav()">Projects</a>
+  <a href="#resources" onclick="closeNav()">Resources</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Hyderabad &bull; Amaravati &bull; Vijayawada</div>
+    <h1 class="hero-h1">Building<br>Tomorrow's<br><span class="accent">Landmarks</span><br>Today.</h1>
+    <p class="hero-sub">Premium construction services across Telangana &amp; Andhra Pradesh — residential townships, commercial complexes, and government infrastructure.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Start Your Project
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="12 5 19 12 12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#projects" class="btn-ghost">View Our Work</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">10<span>+</span></div>
+      <div class="stat-label">Government Projects Delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5<span>+</span></div>
+      <div class="stat-label">Districts Covered</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- COMPLIANCE BAR -->
+<div id="compliance">
+  <div class="compliance-inner">
+    <div class="compliance-item">
+      <div class="compliance-badge">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="compliance-label">
+        <strong>GST Registered</strong>
+        <span>GSTIN Verified</span>
+      </div>
+    </div>
+    <div class="compliance-divider"></div>
+    <div class="compliance-item">
+      <div class="compliance-badge">
+        <svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3"/></svg>
+      </div>
+      <div class="compliance-label">
+        <strong>Udyam Certified</strong>
+        <span>MSME Registered</span>
+      </div>
+    </div>
+    <div class="compliance-divider"></div>
+    <div class="compliance-item">
+      <div class="compliance-badge">
+        <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+      </div>
+      <div class="compliance-label">
+        <strong>Labour Licensed</strong>
+        <span>Contract Labour Act</span>
+      </div>
+    </div>
+    <div class="compliance-divider"></div>
+    <div class="compliance-item">
+      <div class="compliance-badge">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      </div>
+      <div class="compliance-label">
+        <strong>ISO Compliant</strong>
+        <span>Quality Standards</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <div>
+      <div class="section-tag">What We Build</div>
+      <h2 class="section-h2">Our Core<br>Services</h2>
+    </div>
+    <p>End-to-end construction expertise serving the unique demands of Telangana and Andhra Pradesh's fastest-growing markets.</p>
+  </div>
+
+  <div class="services-grid fade-up">
+    <!-- Residential -->
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Residential</h3>
+      <p>Gated communities, villas, and apartment complexes designed for the modern Telugu family — blending climate-appropriate design with contemporary aesthetics.</p>
+      <ul class="service-list">
+        <li>Gated Villa Communities</li>
+        <li>Multi-Storey Apartments</li>
+        <li>Plotted Developments</li>
+        <li>Turnkey Home Construction</li>
+      </ul>
+    </div>
+
+    <!-- Commercial -->
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      </div>
+      <h3>Commercial</h3>
+      <p>Office parks, retail complexes, and logistics hubs for Hyderabad's booming IT corridor and the new Amaravati business district.</p>
+      <ul class="service-list">
+        <li>IT Parks &amp; Office Spaces</li>
+        <li>Retail &amp; Shopping Centres</li>
+        <li>Warehousing &amp; Logistics</li>
+        <li>Hospitality Construction</li>
+      </ul>
+    </div>
+
+    <!-- Government -->
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M8 21v-4a4 4 0 018 0v4"/></svg>
+      </div>
+      <h3>Government</h3>
+      <p>Compliant, on-schedule infrastructure delivery for municipal bodies, state agencies, and central government projects across both states.</p>
+      <ul class="service-list">
+        <li>Roads &amp; Bridges</li>
+        <li>Public Buildings</li>
+        <li>Urban Infrastructure</li>
+        <li>Irrigation Works</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES / BROCHURE HUB -->
+<section id="resources">
+  <div class="resources-inner">
+    <div class="resources-left fade-up">
+      <div class="section-tag">Resources</div>
+      <h2 class="section-h2">Download<br>Our Brochure</h2>
+      <p>Access our company brochure, Everything your procurement team needs to evaluate RM Constructions.</p>
+
+      <div class="download-box">
+        <div class="dl-info">
+          <strong>RM Constructions Brochure</strong>
+          <span>PDF &bull; 8.4 MB &bull; Updated Jan 2026</span>
+        </div>
+        <a href="#" class="btn-download">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+      </div>
+
+    <div class="resources-right fade-up">
+      <div class="resource-stat">
+        <div class="resource-stat-num">10<span>+</span></div>
+        <div class="resource-stat-label">Government Projects Completed</div>
+      </div>
+      <div class="resource-stat">
+        <div class="resource-stat-num">6<span>+</span></div>
+        <div class="resource-stat-label">Years in Business</div>
+      </div>
+      <div class="resource-stat">
+        <div class="resource-stat-num">₹100<span>Cr</span></div>
+        <div class="resource-stat-label">Project Value Delivered</div>
+      </div>
+      <div class="resource-stat">
+        <div class="resource-stat-num">98<span>%</span></div>
+        <div class="resource-stat-label">On-Time Delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT SHOWCASE -->
+<section id="projects">
+  <div class="projects-header fade-up">
+    <div>
+      <div class="section-tag">Our Work</div>
+      <h2 class="section-h2">Project<br>Showcase</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProjects('all',this)">All</button>
+      <button class="filter-tab" onclick="filterProjects('residential',this)">Residential</button>
+      <button class="filter-tab" onclick="filterProjects('commercial',this)">Commercial</button>
+      <button class="filter-tab" onclick="filterProjects('government',this)">Government</button>
+    </div>
+  </div>
+
+  <div class="projects-grid fade-up" id="projectsGrid">
+    <div class="project-card" data-cat="residential">
+      <div class="img-ph img-ph-1 ph-label">HYDERABAD VILLAS</div>
+      <div class="project-overlay">
+        <div class="project-tag">Residential</div>
+        <div class="project-title">Greenfield Villas, Phase II</div>
+        <div class="project-loc">📍 Gachibowli, Hyderabad</div>
+      </div>
+    </div>
+    <div class="project-card" data-cat="commercial">
+      <div class="img-ph img-ph-2 ph-label">IT PARK</div>
+      <div class="project-overlay">
+        <div class="project-tag">Commercial</div>
+        <div class="project-title">TechHub One</div>
+        <div class="project-loc">📍 HITEC City, Hyderabad</div>
+      </div>
+    </div>
+    <div class="project-card" data-cat="government">
+      <div class="img-ph img-ph-3 ph-label">CIVIC CENTRE</div>
+      <div class="project-overlay">
+        <div class="project-tag">Government</div>
+        <div class="project-title">District Collectorate</div>
+        <div class="project-loc">📍 Guntur, Andhra Pradesh</div>
+      </div>
+    </div>
+    <div class="project-card" data-cat="residential">
+      <div class="img-ph img-ph-4 ph-label">APARTMENTS</div>
+      <div class="project-overlay">
+        <div class="project-tag">Residential</div>
+        <div class="project-title">Capital Skyline Residences</div>
+        <div class="project-loc">📍 Amaravati, AP</div>
+      </div>
+    </div>
+    <div class="project-card" data-cat="commercial">
+      <div class="img-ph img-ph-5 ph-label">LOGISTICS HUB</div>
+      <div class="project-overlay">
+        <div class="project-tag">Commercial</div>
+        <div class="project-title">RM Logistics Park</div>
+        <div class="project-loc">📍 Vijayawada, AP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left fade-up">
+      <div class="section-tag">Start a Conversation</div>
+      <h2 class="section-h2">Let's Build<br>Something<br>Remarkable.</h2>
+      <p>Whether you're a homebuyer, developer, or government agency — our team is ready to scope, plan, and deliver your next project across Telangana and AP.</p>
+
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="ci-text">
+            <strong>Head Office</strong>
+            <span>Vijayawada, Andhra Pradesh, 521104</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="ci-text">
+            <strong>Email</strong>
+            <span>projects@rmconstructions.in</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div class="ci-text">
+            <strong>Phone</strong>
+            <span>+91 9652966766, +91 8143453537</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Ravi">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Kumar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="ravi@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Project Location</label>
+            <select>
+              <option value="" disabled selected>Select District</option>
+              <optgroup label="Telangana">
+                <option>Hyderabad</option>
+                <option>Rangareddy</option>
+                <option>Medchal</option>
+                <option>Warangal</option>
+                <option>Nalgonda</option>
+              </optgroup>
+              <optgroup label="Andhra Pradesh">
+                <option>Amaravati / Guntur</option>
+                <option>Vijayawada</option>
+                <option>Visakhapatnam</option>
+                <option>Tirupati</option>
+                <option>Kurnool</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estimated Budget</label>
+            <select>
+              <option value="" disabled selected>Select Range</option>
+              <option>Below ₹50 Lakhs</option>
+              <option>₹50L – ₹1 Crore</option>
+              <option>₹1Cr – ₹5 Crore</option>
+              <option>₹5Cr – ₹20 Crore</option>
+              <option>Above ₹20 Crore</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <select>
+            <option value="" disabled selected>Select Type</option>
+            <option>Residential — Villa / Independent House</option>
+            <option>Residential — Apartment Complex</option>
+            <option>Commercial — Office / IT Park</option>
+            <option>Commercial — Retail / Mall</option>
+            <option>Government / Institutional</option>
+            <option>Industrial / Warehousing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Describe your project vision, timeline, or any specific requirements..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          Send Enquiry
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <div id="formMsg" style="margin-top:1rem;font-size:0.85rem;color:var(--crimson);display:none;">
+          ✓ Thank you! Our team will contact you within 24 hours.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">RM<span>.</span></a>
+      <p>Building landmark structures across Telangana and Andhra Pradesh. Trusted by homeowners, developers, and government agencies alike.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Residential</a></li>
+        <li><a href="#services">Commercial</a></li>
+        <li><a href="#services">Government</a></li>
+        <li><a href="#resources">Downloads</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About RM</a></li>
+        <li><a href="#projects">Our Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Subscribe</h4>
+      <p style="font-size:0.82rem;color:var(--grey-light);font-weight:300;line-height:1.6;margin-bottom:0;">Get real estate insights, policy updates, and RM news delivered monthly.</p>
+      <div class="subscribe-input-wrap">
+        <input type="email" placeholder="your@email.com">
+        <button class="subscribe-btn">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 RM Constructions Pvt. Ltd. All rights reserved.</span>
+    <span>GST Reg. &bull; Udyam Certified &bull; ISO 9001:2015 &bull; <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  function openNav(){ document.getElementById('mobileNav').classList.add('open'); }
+  function closeNav(){ document.getElementById('mobileNav').classList.remove('open'); }
+
+  // Scroll fade-in
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold:0.12 });
+  fadeEls.forEach(el => io.observe(el));
+
+  // Nav sticky style
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background =
+      window.scrollY > 50 ? 'rgba(10,10,10,0.98)' : 'rgba(10,10,10,0.92)';
+  });
+
+  // Project filter
+  function filterProjects(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('formMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+</script>
+</body>
+</html>
